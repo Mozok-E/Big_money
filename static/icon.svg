@@ -1,106 +1,145 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#17261d"/>
   <circle cx="256" cy="270" r="200" fill="#1f3327"/>
-  <svg x="16" y="24" width="480" height="480" viewBox="36 34 236 236">
+  <svg x="6" y="10" width="500" height="500" viewBox="46 28 260 260">
   <defs>
-    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe08a"/>
-      <stop offset="1" stop-color="#d89b1d"/>
+    <radialGradient id="fur" cx="40%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#f2b475"/>
+      <stop offset=".65" stop-color="#d98c45"/>
+      <stop offset="1" stop-color="#b36b2c"/>
+    </radialGradient>
+    <radialGradient id="cream" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#fffbf3"/>
+      <stop offset="1" stop-color="#eedcc0"/>
+    </radialGradient>
+    <linearGradient id="vest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a8a52"/>
+      <stop offset="1" stop-color="#175a34"/>
     </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset=".5" stop-color="#f6c94e"/>
+      <stop offset="1" stop-color="#c98a14"/>
+    </linearGradient>
+    <radialGradient id="foot" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f7d3ad"/>
+      <stop offset="1" stop-color="#d9a679"/>
+    </radialGradient>
   </defs>
-  <g stroke="#2a1a10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 
+  <g stroke="#3a2416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <!-- тінь -->
-    <ellipse cx="160" cy="402" rx="98" ry="12" fill="#000" opacity=".3" stroke="none"/>
+    <ellipse cx="170" cy="438" rx="100" ry="11" fill="#000" opacity=".28" stroke="none"/>
 
-    <!-- ноги -->
-    <path d="M128 352 L126 382 M194 352 L196 382" stroke-width="20"/>
-    <path d="M128 352 L126 382 M194 352 L196 382" stroke="#c9823f" stroke-width="13"/>
-    <path d="M96 392 C 98 374, 150 370, 152 388 C 152 398, 100 402, 96 392 Z" fill="#e9b98d"/>
-    <path d="M170 388 C 172 370, 224 374, 226 392 C 222 402, 170 398, 170 388 Z" fill="#e9b98d"/>
-    <path d="M108 386 L110 394 M122 384 L123 395 M200 384 L199 395 M214 386 L212 394" stroke-width="2.5" fill="none"/>
+    <!-- монета в повітрі зі слідом руху -->
+    <g stroke="#f6c94e" stroke-width="3" fill="none" opacity=".8">
+      <path d="M268 150 C 284 120, 288 98, 282 78" stroke-dasharray="2 9"/>
+      <path d="M256 152 C 266 128, 268 110, 262 92" stroke-dasharray="2 9" opacity=".6"/>
+    </g>
+    <g transform="rotate(-18 284 52)">
+      <ellipse cx="284" cy="52" rx="16" ry="24" fill="url(#coin)"/>
+      <ellipse cx="284" cy="52" rx="10" ry="16" fill="none" stroke="#b07a10" stroke-width="2"/>
+      <text x="284" y="61" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" fill="#8a5d08" stroke="none">₴</text>
+    </g>
+    <g stroke="#fff3c4" stroke-width="2.5" opacity=".9">
+      <path d="M308 34 L 316 28 M310 54 L 320 54 M300 16 L 304 8"/>
+    </g>
+
+    <!-- задня нога (крок назад, п'ятка піднята) -->
+    <path d="M196 322 C 206 346, 214 366, 224 384" fill="none" stroke-width="26"/>
+    <path d="M196 322 C 206 346, 214 366, 224 384" fill="none" stroke="#c97d3a" stroke-width="20"/>
+    <path d="M206 394 C 210 372, 258 366, 268 390 C 272 404, 214 410, 206 394 Z" fill="url(#foot)" transform="rotate(-14 238 390)"/>
+
+    <!-- передня нога -->
+    <path d="M150 324 C 144 352, 132 376, 122 400" fill="none" stroke-width="26"/>
+    <path d="M150 324 C 144 352, 132 376, 122 400" fill="none" stroke="url(#fur)" stroke-width="20"/>
+    <path d="M78 418 C 76 396, 140 390, 150 412 C 154 428, 82 434, 78 418 Z" fill="url(#foot)"/>
+    <path d="M94 410 L 96 420 M110 406 L 111 420 M126 408 L 126 420" stroke-width="2" opacity=".6"/>
 
     <!-- тулуб -->
-    <path d="M112 196 C 82 240, 78 330, 116 362 C 140 374, 182 374, 206 362 C 242 330, 238 240, 210 196 Z" fill="#d8914b"/>
-    <path d="M196 200 C 222 240, 228 320, 206 358 L 210 362 C 240 326, 236 240, 210 196 Z" fill="#a8652e" stroke="none" opacity=".55"/>
-
-    <!-- сорочка і краватка -->
-    <path d="M136 196 L 184 196 L 160 258 Z" fill="#f7f2e8"/>
-    <path d="M136 196 L 150 214 L 160 202 L 170 214 L 184 196" fill="#fff"/>
-    <path d="M155 206 L 165 206 L 168 218 L 164 262 L 160 270 L 156 262 L 152 218 Z" fill="#8e1f2c"/>
-    <path d="M154 206 L 166 206 L 164 216 L 156 216 Z" fill="#a8293a"/>
-
+    <path d="M124 222 C 104 256, 104 312, 132 334 C 152 346, 196 344, 212 330 C 236 306, 228 254, 208 222 Z" fill="url(#fur)"/>
+    <!-- сорочка -->
+    <path d="M144 222 L 188 222 L 167 276 Z" fill="#fbf7ee"/>
     <!-- жилет -->
-    <path d="M112 196 L 138 194 L 158 262 L 158 342 C 138 348, 116 344, 101 334 C 92 290, 96 234, 112 196 Z" fill="#1f6b3f"/>
-    <path d="M208 196 L 182 194 L 162 262 L 162 342 C 182 348, 204 344, 219 334 C 228 290, 224 234, 208 196 Z" fill="#1f6b3f"/>
-    <path d="M190 210 C 212 250, 216 300, 212 336 L 219 334 C 228 290, 224 234, 208 196 Z" fill="#154d2d" stroke="none"/>
-    <circle cx="170" cy="280" r="5" fill="#f2c14e" stroke-width="2.5"/>
-    <circle cx="170" cy="304" r="5" fill="#f2c14e" stroke-width="2.5"/>
-    <circle cx="170" cy="328" r="5" fill="#f2c14e" stroke-width="2.5"/>
-    <!-- кишенька з ланцюжком годинника -->
-    <path d="M114 282 L 140 280" stroke-width="3"/>
-    <path d="M128 281 C 132 296, 150 300, 166 292" fill="none" stroke="#f2c14e" stroke-width="3"/>
+    <path d="M124 222 L 146 220 L 164 276 L 162 336 C 146 340, 130 336, 120 326 C 106 300, 108 252, 124 222 Z" fill="url(#vest)"/>
+    <path d="M208 222 L 188 220 L 170 276 L 172 336 C 190 338, 206 332, 214 322 C 230 296, 224 254, 208 222 Z" fill="url(#vest)"/>
+    <circle cx="178" cy="292" r="4" fill="#f6c94e" stroke-width="2"/>
+    <circle cx="178" cy="312" r="4" fill="#f6c94e" stroke-width="2"/>
+    <path d="M122 290 C 132 304, 152 306, 166 298" fill="none" stroke="#f6c94e" stroke-width="2.5"/>
+    <path d="M118 286 L 136 284" stroke-width="2.5"/>
 
-    <!-- права рука на боці -->
-    <path d="M206 214 C 236 232, 248 256, 222 284" fill="none" stroke-width="24"/>
-    <path d="M206 214 C 236 232, 248 256, 222 284" fill="none" stroke="#d8914b" stroke-width="16"/>
-    <ellipse cx="216" cy="288" rx="13" ry="11" fill="#e9b98d"/>
+    <!-- краватка, що майорить від руху -->
+    <path d="M162 230 L 172 230 L 174 240 C 186 256, 194 272, 200 286 L 190 292 C 182 276, 172 262, 166 246 Z" fill="#9b2335"/>
+    <path d="M161 224 L 173 224 L 172 233 L 162 233 Z" fill="#b52d41"/>
+    <!-- ліва рука на боці -->
+    <path d="M128 236 C 98 248, 92 274, 116 292" fill="none" stroke-width="22"/>
+    <path d="M128 236 C 98 248, 92 274, 116 292" fill="none" stroke="url(#fur)" stroke-width="16"/>
+    <ellipse cx="120" cy="294" rx="12" ry="10" fill="url(#foot)"/>
 
-    <!-- ліва рука піднята з монетою -->
-    <path d="M114 214 C 86 226, 72 206, 74 182" fill="none" stroke-width="24"/>
-    <path d="M114 214 C 86 226, 72 206, 74 182" fill="none" stroke="#d8914b" stroke-width="16"/>
-    <circle cx="66" cy="150" r="27" fill="url(#coin)"/>
-    <circle cx="66" cy="150" r="19" fill="none" stroke="#a8862f" stroke-width="2.5"/>
-    <text x="66" y="161" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="900" fill="#7a5a10" stroke="none">₴</text>
-    <path d="M52 134 Q 60 127 70 128" fill="none" stroke="#fff6cf" stroke-width="3.5" opacity=".9"/>
-    <path d="M60 176 C 56 164, 68 158, 76 166 C 82 158, 92 166, 86 178 C 82 188, 64 190, 60 176 Z" fill="#e9b98d"/>
-    <path d="M70 168 L 72 178 M78 168 L 79 178" stroke-width="2.5"/>
+    <!-- права рука щойно підкинула монету -->
+    <path d="M204 236 C 230 222, 246 196, 252 168" fill="none" stroke-width="22"/>
+    <path d="M204 236 C 230 222, 246 196, 252 168" fill="none" stroke="url(#fur)" stroke-width="16"/>
+    <path d="M240 168 C 236 150, 250 140, 258 150 L 262 138 C 266 132, 274 136, 270 146 L 268 158 C 270 170, 254 178, 244 174 Z" fill="url(#foot)"/>
+  </g>
 
-    <!-- вуха -->
-    <path d="M96 96 C 70 86, 58 112, 74 128 C 84 136, 100 128, 106 116 Z" fill="#8a5a2b"/>
-    <path d="M92 104 C 78 102, 72 116, 80 122 C 86 126, 96 120, 98 112 Z" fill="#e7a097" stroke="none"/>
-    <path d="M224 96 C 250 86, 262 112, 246 128 C 236 136, 220 128, 214 116 Z" fill="#8a5a2b"/>
-    <path d="M228 104 C 242 102, 248 116, 240 122 C 234 126, 224 120, 222 112 Z" fill="#e7a097" stroke="none"/>
+  <!-- ГОЛОВА -->
+  <g stroke="#3a2416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-6 165 150)">
+    <!-- вушка-пелюстки -->
+    <path d="M92 96 C 62 84, 50 118, 66 136 C 78 146, 98 136, 104 118 Z" fill="#9a6331"/>
+    <path d="M88 104 C 70 100, 64 120, 74 128 C 82 132, 94 124, 96 114 Z" fill="#f0a8a0" stroke="none"/>
+    <path d="M240 92 C 270 80, 284 112, 268 132 C 256 142, 236 134, 230 116 Z" fill="#9a6331"/>
+    <path d="M244 100 C 262 96, 270 116, 260 124 C 252 128, 240 120, 238 110 Z" fill="#f0a8a0" stroke="none"/>
 
-    <!-- голова -->
-    <path d="M160 64 C 210 62, 238 92, 238 130 C 238 150, 232 162, 244 170 C 228 172, 222 182, 210 192
-             C 190 204, 130 204, 110 192 C 98 182, 92 172, 76 170 C 88 162, 82 150, 82 130 C 82 92, 110 66, 160 64 Z" fill="#d8914b"/>
-    <!-- темна пляма на голові -->
-    <path d="M100 96 C 112 74, 136 66, 152 66 C 140 84, 132 104, 128 122 C 112 116, 100 110, 100 96 Z" fill="#8a5a2b" stroke="none"/>
-    <path d="M226 128 C 236 150, 228 168, 210 186 C 222 168, 226 148, 222 128 Z" fill="#a8652e" stroke="none" opacity=".6"/>
-    <!-- біла смуга і мордочка -->
-    <path d="M160 68 C 174 70, 178 100, 180 128 L 140 128 C 142 100, 146 70, 160 68 Z" fill="#f7efe2" stroke="none"/>
-    <path d="M160 128 C 196 126, 206 148, 200 166 C 194 184, 126 184, 120 166 C 114 148, 124 126, 160 128 Z" fill="#f7efe2"/>
-    <path d="M140 128 C 142 100, 146 72, 158 68" fill="none" stroke-width="2.5" opacity=".5"/>
+    <!-- голова з пухкими щоками -->
+    <path d="M165 74 C 220 72, 252 106, 250 150 C 250 168, 256 176, 268 182 C 254 186, 252 194, 240 198
+             C 246 206, 236 212, 226 210 C 204 228, 128 228, 106 210 C 96 212, 86 206, 92 198
+             C 80 194, 78 186, 64 182 C 76 176, 82 168, 82 150 C 80 106, 110 76, 165 74 Z" fill="url(#fur)"/>
+    <!-- темна пляма і тінь -->
+    <path d="M104 106 C 114 86, 138 76, 156 76 C 146 94, 140 112, 136 130 C 120 126, 106 120, 104 106 Z" fill="#8a5426" stroke="none" opacity=".85"/>
+    <path d="M238 150 C 246 176, 236 196, 214 214 C 230 192, 236 172, 232 150 Z" fill="#9a5a24" stroke="none" opacity=".45"/>
+    <!-- біла смуга й мордочка -->
+    <path d="M165 78 C 178 80, 184 108, 186 140 L 144 140 C 146 108, 152 80, 165 78 Z" fill="url(#cream)" stroke="none"/>
+    <path d="M165 140 C 206 138, 218 160, 212 182 C 206 206, 124 206, 118 182 C 112 160, 124 138, 165 140 Z" fill="url(#cream)"/>
+    <path d="M144 140 C 146 108, 152 82, 163 78" fill="none" stroke-width="2" opacity=".35"/>
 
-    <!-- чубчик -->
-    <path d="M140 68 L 146 48 L 154 62 L 162 42 L 168 62 L 178 50 L 180 70" fill="#d8914b"/>
+    <!-- чубчик-розетка -->
+    <path d="M146 78 C 142 62, 152 54, 158 66 C 160 48, 176 48, 174 66 C 182 56, 192 64, 186 80" fill="url(#fur)"/>
 
-    <!-- очі -->
-    <ellipse cx="140" cy="112" rx="16" ry="21" fill="#fff"/>
-    <ellipse cx="180" cy="112" rx="16" ry="21" fill="#fff"/>
-    <ellipse cx="146" cy="116" rx="7.5" ry="10" fill="#1d1410" stroke="none"/>
-    <ellipse cx="186" cy="116" rx="7.5" ry="10" fill="#1d1410" stroke="none"/>
-    <circle cx="149" cy="111" r="2.6" fill="#fff" stroke="none"/>
-    <circle cx="189" cy="111" r="2.6" fill="#fff" stroke="none"/>
-    <!-- верхні повіки: впевнений погляд -->
-    <path d="M124 104 C 130 92, 152 92, 156 102 C 150 98, 132 98, 124 104 Z" fill="#d8914b" stroke-width="3"/>
-    <path d="M164 102 C 168 92, 190 92, 196 104 C 188 98, 170 98, 164 102 Z" fill="#d8914b" stroke-width="3"/>
-    <!-- брови -->
-    <path d="M124 86 C 134 80, 146 82, 152 88" fill="none" stroke-width="5"/>
-    <path d="M170 84 C 178 76, 192 76, 200 84" fill="none" stroke-width="5"/>
+    <!-- очі: великі, дивляться на монету -->
+    <ellipse cx="140" cy="124" rx="19" ry="26" fill="#fff"/>
+    <ellipse cx="190" cy="122" rx="19" ry="26" fill="#fff"/>
+    <ellipse cx="148" cy="116" rx="9" ry="12" fill="#2b1a10" stroke="none"/>
+    <ellipse cx="198" cy="114" rx="9" ry="12" fill="#2b1a10" stroke="none"/>
+    <ellipse cx="148" cy="117" rx="5" ry="7" fill="#5b3a1e" stroke="none"/>
+    <ellipse cx="198" cy="115" rx="5" ry="7" fill="#5b3a1e" stroke="none"/>
+    <circle cx="151" cy="110" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="201" cy="108" r="3.2" fill="#fff" stroke="none"/>
+    <!-- нижні повіки -->
+    <path d="M124 140 C 132 148, 150 148, 157 140" fill="none" stroke-width="2" opacity=".5"/>
+    <path d="M174 138 C 182 146, 200 146, 207 138" fill="none" stroke-width="2" opacity=".5"/>
+    <!-- брови, піднята від захоплення -->
+    <path d="M122 92 C 130 84, 146 84, 154 90" fill="none" stroke-width="4.5"/>
+    <path d="M176 84 C 184 74, 202 74, 210 84" fill="none" stroke-width="4.5"/>
 
-    <!-- ніс, рот, зуби -->
-    <path d="M150 140 C 152 132, 168 132, 170 140 C 168 148, 152 148, 150 140 Z" fill="#6b2e2e"/>
-    <path d="M155 137 Q 159 135 162 137" fill="none" stroke="#c98080" stroke-width="2.5"/>
-    <path d="M160 148 L 160 156" stroke-width="3"/>
-    <path d="M134 156 C 146 168, 174 170, 190 152" fill="none" stroke-width="4"/>
-    <path d="M152 162 L 152 172 L 168 172 L 168 163" fill="#fff" stroke-width="3"/>
-    <path d="M160 163 L 160 172" stroke-width="2.5"/>
+    <!-- рум'янець -->
+    <ellipse cx="120" cy="170" rx="13" ry="7" fill="#ff8f7a" opacity=".45" stroke="none"/>
+    <ellipse cx="212" cy="168" rx="13" ry="7" fill="#ff8f7a" opacity=".45" stroke="none"/>
+
+    <!-- носик -->
+    <path d="M156 152 C 158 145, 174 145, 176 152 C 174 160, 158 160, 156 152 Z" fill="#e07a7e"/>
+    <path d="M161 149 Q 165 147 169 149" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <path d="M166 159 L 166 165" stroke-width="2.5"/>
+
+    <!-- відкрита усмішка -->
+    <path d="M140 166 C 150 172, 182 172, 194 164 C 192 190, 144 192, 140 166 Z" fill="#5a1f1f"/>
+    <path d="M152 182 C 158 176, 176 176, 182 182 C 176 188, 158 188, 152 182 Z" fill="#e8727a" stroke="none"/>
+    <path d="M158 168 L 158 176 L 174 176 L 174 168" fill="#fff" stroke-width="2"/>
+    <path d="M166 168 L 166 176" stroke-width="1.8"/>
+
     <!-- вусики -->
-    <g stroke-width="2" opacity=".6" fill="none">
-      <path d="M128 152 L 98 146 M128 158 L 100 162"/>
-      <path d="M194 150 L 222 144 M194 156 L 222 160"/>
+    <g stroke-width="1.8" opacity=".55" fill="none">
+      <path d="M134 160 L 102 152 M134 166 L 104 170"/>
+      <path d="M198 158 L 230 150 M198 164 L 228 168"/>
     </g>
   </g>
 </svg>
