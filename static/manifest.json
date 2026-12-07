@@ -1,0 +1,15 @@
+{
+  "name": "Big Money",
+  "short_name": "Big Money",
+  "description": "Онлайн економічна настільна гра",
+  "lang": "uk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1a14",
+  "theme_color": "#0f1a14",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

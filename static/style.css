@@ -117,7 +117,8 @@ input:focus { outline: 2px solid var(--gold-dim); }
 
 .side { flex: 1; min-width: 320px; max-width: 520px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 32px); overflow: auto; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-.panel h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; display: flex; justify-content: space-between; }
+.panel h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; display: flex; justify-content: space-between; gap: 10px; }
+.panel h3 > span:last-child { text-align: right; }
 .cash { font-size: 32px; font-weight: 800; }
 .stmt { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 14px; }
 .stmt .total { border-top: 1px solid var(--line); padding-top: 4px; font-weight: 700; }
@@ -138,9 +139,87 @@ input:focus { outline: 2px solid var(--gold-dim); }
 #toast.show { opacity: 1; }
 #toast.ok { background: #238a51; }
 
+/* ---------- спільне для сенсорних екранів ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button, .cell, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.play { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.action:empty, .mbar { display: none; }
+.sub-line { font-size: 13px; }
+.moving { text-align: center; }
+#toast.info { background: #22395a; }
+@media (hover: none) { button:hover:not(:disabled) { filter: none; } }
+
+/* ---------- планшети та вузькі вікна: дошка зверху, панелі під нею ---------- */
 @media (max-width: 900px) {
-  :root { --board: calc(100vw - 20px); }
-  .game { flex-direction: column; padding: 10px; }
-  .side { max-width: none; max-height: none; width: 100%; }
+  :root { --board: min(calc(100vw - 24px), 760px); }
+  .game { flex-direction: column; align-items: center; padding: 12px; }
+  .side { max-width: 760px; width: 100%; max-height: none; overflow: visible;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
   .lobby-grid { grid-template-columns: 1fr; }
+  .lobby-grid > div:last-child { order: -1; }   /* спершу мрія, потім кнопка старту */
+}
+
+/* ---------- телефони ---------- */
+@media (max-width: 600px), (max-height: 500px) {
+  :root { --board: calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  input, select, textarea { font-size: 16px; }            /* iOS не збільшує сторінку при фокусі */
+  button { min-height: 44px; }
+  button.small { min-height: 36px; padding: 6px 12px; }
+  .center-screen { padding: 12px; align-items: start; }
+  .card { padding: 18px; border-radius: 16px; }
+  .logo { font-size: 40px; }
+  .tagline { margin-bottom: 16px; }
+  .dreams { grid-template-columns: repeat(2, 1fr); }
+  .dream { padding: 10px; }
+  .code-box b { font-size: 22px; }
+
+  .game { padding: 0 6px 16px; gap: 8px; }
+  .mbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 5; width: calc(100% + 12px); margin: 0 -6px;
+    padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top)); background: #0f1a14f2; border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .mb-cash { font-size: 22px; font-weight: 800; }
+  .mb-col { display: flex; flex-direction: column; line-height: 1.15; font-size: 14px; }
+  .mb-goal { flex: 1; min-width: 0; }
+  .mb-goal .progress { margin: 3px 0 0; height: 6px; }
+  .play { width: 100%; align-items: center; }
+
+  .board { gap: 2px; }
+  .cell { padding: 1px; border-radius: 5px; }
+  .cell .lb { display: none; }
+  .cell .ic { font-size: calc(var(--board) / 17); }
+  .token { width: calc(var(--board) / 24); height: calc(var(--board) / 24); border-width: 1.5px; font-size: calc(var(--board) / 42); }
+  .center { padding: 6px; gap: 4px; justify-content: center; align-items: center; text-align: center; border-radius: 12px; }
+  .turn-head { flex-direction: column-reverse; gap: 2px; }
+  .turn-head .sub-line { display: none; }
+  .dice { font-size: calc(var(--board) / 6); }
+  .winner { font-size: 18px; }
+
+  .action { width: 100%; display: flex; flex-direction: column; gap: 10px; background: #0d1711; border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+    scroll-margin-bottom: 12px; }
+  .options { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .options:has(> :only-child) { grid-template-columns: 1fr; }
+  .opt { padding: 8px; font-size: 13px; }
+  .opt h4 { font-size: 14px; }
+  .event { padding: 10px; }
+  .event h3 { font-size: 16px; }
+  .actions button { flex: 1 1 auto; }
+  .big-btn { width: 100%; }
+
+  .side { display: flex; grid-template-columns: none; align-items: stretch; }
+  .panel { padding: 12px; }
+  .cash { font-size: 26px; }
+  .log { max-height: 180px; }
+}
+
+/* ---------- телефон горизонтально: дошка ліворуч, подія і фінанси праворуч ---------- */
+@media (max-height: 500px) and (min-width: 601px) {
+  :root { --board: calc(100vh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .game { display: grid; grid-template-columns: var(--board) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+    align-items: start; gap: 8px; padding: 8px; }
+  .play { display: contents; }
+  .board { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 8px; }
+  .mbar { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; top: 8px; }
+  .action { grid-column: 2; grid-row: 2; }
+  .side { grid-column: 2; grid-row: 3; max-width: none; }
+  .center-screen { align-items: start; }
 }

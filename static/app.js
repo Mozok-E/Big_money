@@ -18,10 +18,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const money = (n) => Number(n).toLocaleString("uk-UA");
 const signed = (n) => (n >= 0 ? "+" : "−") + money(Math.abs(n));
 
-function toast(msg, ok = false) {
+function toast(msg, kind = false) {
   const t = document.getElementById("toast");
   t.textContent = msg;
-  t.className = "show" + (ok ? " ok" : "");
+  t.className = "show" + (kind === "info" ? " info" : kind ? " ok" : "");
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => (t.className = ""), 3200);
 }
@@ -30,6 +30,14 @@ function send(action, params = {}) {
   if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ action, params }));
   else toast("Немає з'єднання з сервером");
 }
+
+// ---------- мобільний режим ----------
+// На вузьких екранах картка події переїжджає з центру дошки під дошку.
+const phoneMQ = matchMedia("(max-width: 600px), (max-height: 500px)");
+const isPhone = () => phoneMQ.matches;
+phoneMQ.addEventListener("change", () => {
+  if (state && state.status !== "lobby" && document.getElementById("board")) { app.innerHTML = ""; renderGame(); }
+});
 
 // ---------- налаштування ----------
 const SETTINGS_KEY = "bm_settings";
@@ -334,17 +342,19 @@ function centerHTML() {
 
   if (s.status === "finished") {
     const w = s.players.find((p) => p.id === s.winner);
-    return `<div class="winner">🏆 ${w ? esc(w.name) + " перемагає!" : "Гру завершено"}</div>
-      ${w ? `<p style="text-align:center" class="muted">${esc(w.profession)} · готівка ${money(w.cash)} · пасивний дохід ${money(w.passive)}</p>` : ""}
-      <div class="actions"><button class="primary" id="newgame">Нова гра</button></div>`;
+    return {
+      head: `<div class="winner">🏆 ${w ? esc(w.name) + " перемагає!" : "Гру завершено"}</div>`,
+      action: `${w ? `<p style="text-align:center" class="muted">${esc(w.profession)} · готівка ${money(w.cash)} · пасивний дохід ${money(w.passive)}</p>` : ""}
+      <div class="actions"><button class="primary" id="newgame">Нова гра</button></div>`,
+    };
   }
 
   let head = `<div class="turn-head">
     <div><span class="dot" style="display:inline-block;background:${cur.color}"></span> <b>${myTurn ? "Ваш хід" : "Хід: " + esc(cur.name)}</b>
-    <div class="muted" style="font-size:13px">${esc(cur.profession)} · ${cur.track === "inner" ? "перше коло" : "друге коло"}</div></div>
+    <div class="muted sub-line">${esc(cur.profession)} · ${cur.track === "inner" ? "перше коло" : "друге коло"}</div></div>
     <div class="dice ${anim && anim.rolling ? "rolling" : ""}">${face}</div></div>`;
 
-  if (anim) return head + `<div class="muted" style="text-align:center">${esc(cur.name)} рухається…</div>`;
+  if (anim) return { head, action: `<div class="muted moving">${esc(cur.name)} рухається…</div>` };
 
   let body = "";
   const canAct = myTurn && s.phase === "decide";
@@ -381,7 +391,7 @@ function centerHTML() {
   if (myTurn && s.phase === "decide") foot = `<div class="actions"><button id="skip">Пропустити</button></div>`;
   if (myTurn && s.phase === "end") {
     foot = my.cash < 0
-      ? `<div class="event bad"><b>Готівка в мінусі (${money(my.cash)}).</b> Продайте активи чи акції в панелі справа${s.emergency_loan ? " або візьміть екстрений кредит" : ""}.
+      ? `<div class="event bad"><b>Готівка в мінусі (${money(my.cash)}).</b> Продайте активи чи акції в панелі «Мої активи»${s.emergency_loan ? " або візьміть екстрений кредит" : ""}.
           <div class="actions" style="margin-top:8px">
           ${s.emergency_loan ? `<button class="green" id="emergency">Екстрений кредит ${money(s.emergency_loan)} (−${money(Math.round(s.emergency_loan * s.rules.loan_rate))}/коло)</button>` : ""}
           <button class="red" id="bankrupt">Оголосити банкрутство</button></div></div>`
@@ -389,7 +399,7 @@ function centerHTML() {
     if (my.track === "inner" && my.passive >= s.rules.exit_passive && my.cash >= 0)
       foot = `<p class="gold" style="text-align:center">🚀 Пасивний дохід достатній — після цього ходу ви виходите на друге коло!</p>` + foot;
   }
-  return head + body + foot;
+  return { head, action: body + foot };
 }
 
 function bindCenter() {
@@ -409,6 +419,19 @@ function bindCenter() {
     send("choose", { option: i, qty: q ? Number(q.value) : 0 });
   }));
   document.querySelectorAll("[data-loan]").forEach((b) => (b.onclick = () => send("take_loan", { amount: Number(b.dataset.loan) })));
+}
+
+// Верхня смужка на телефоні: гроші завжди перед очима.
+function mbarHTML() {
+  const s = state;
+  const my = s.players.find((p) => p.id === me);
+  const goal = my.track === "inner"
+    ? `<div class="progress"><div style="width:${Math.min(100, Math.round((my.passive / s.rules.exit_passive) * 100))}%"></div></div>`
+    : `<small class="gold">🚀 друге коло</small>`;
+  return `<span class="dot" style="background:${my.color}"></span>
+    <div class="mb-cash ${my.cash < 0 ? "neg" : ""}">${money(my.cash)} ₴</div>
+    <div class="mb-col"><small class="muted">за коло</small><b class="${my.payday >= 0 ? "pos" : "neg"}">${signed(my.payday)}</b></div>
+    <div class="mb-col mb-goal"><small class="muted">пасив ${money(my.passive)} / ${money(s.rules.exit_passive)}</small>${goal}</div>`;
 }
 
 // ---------- бокова панель ----------
@@ -482,15 +505,37 @@ function bindSide() {
 // ---------- збирання екрана ----------
 function renderGame() {
   if (!document.getElementById("board")) {
-    app.innerHTML = `<div class="game"><div class="board" id="board"></div><div class="side" id="side"></div></div>`;
+    app.innerHTML = `<div class="game"><div class="mbar" id="mbar"></div>
+      <div class="play"><div class="board" id="board"></div><div class="action" id="action"></div></div>
+      <div class="side" id="side"></div></div>`;
     Object.keys(keys).forEach((k) => delete keys[k]);
+    document.getElementById("board").onclick = (e) => {
+      const c = e.target.closest(".cell");
+      if (c && isPhone()) toast(c.title, "info");
+    };
   }
   const board = document.getElementById("board");
   const bkey = JSON.stringify([state.players.map((p) => [displayPos(p), p.bankrupt]), state.turn_player, me]);
   if (keys.board !== bkey) { board.innerHTML = boardHTML(); keys.board = bkey; keys.center = null; }
   const my = state.players.find((p) => p.id === me);
   const ckey = JSON.stringify([state.emergency_loan, state.pending, state.phase, state.status, state.turn_player, my.cash, my.passive, !!anim, anim && anim.rolling, state.last_roll]);
-  if (keys.center !== ckey) { document.getElementById("center").innerHTML = centerHTML(); bindCenter(); keys.center = ckey; }
+  if (keys.center !== ckey) {
+    const { head, action } = centerHTML();
+    const actionEl = document.getElementById("action");
+    if (isPhone()) {
+      document.getElementById("center").innerHTML = head;
+      actionEl.innerHTML = action;
+      const mine = state.turn_player === me && !anim && action;
+      if (mine && actionEl.getBoundingClientRect().bottom > innerHeight) actionEl.scrollIntoView({ block: "end", behavior: "smooth" });
+    } else {
+      document.getElementById("center").innerHTML = head + action;
+      actionEl.innerHTML = "";
+    }
+    bindCenter();
+    keys.center = ckey;
+  }
+  const mkey = JSON.stringify([my.cash, my.payday, my.passive, my.track]);
+  if (keys.mbar !== mkey) { document.getElementById("mbar").innerHTML = mbarHTML(); keys.mbar = mkey; }
   const skey = JSON.stringify([state.players, state.prices, state.log.length, state.log.at(-1), state.turn_player, state.pending && state.pending.buyer, state.sale_prices]);
   if (keys.side !== skey) { document.getElementById("side").innerHTML = sideHTML(); bindSide(); keys.side = skey; }
 }
