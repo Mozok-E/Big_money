@@ -55,11 +55,14 @@ const speed = () => SPEEDS[settings.speed] || SPEEDS.normal;
 function homeShell(inner, back = true) {
   app.innerHTML = `
   <div class="center-screen">
-    <div class="card home">
-      <h1 class="logo">BIG MONEY</h1>
-      <p class="tagline">Збудуй пасивний дохід і здійсни свою мрію</p>
-      ${inner}
-      ${back ? `<button class="link-btn" id="back">← Головне меню</button>` : ""}
+    <div class="home-layout">
+      <div class="card home">
+        <h1 class="logo">BIG MONEY</h1>
+        <p class="tagline">Збудуй пасивний дохід і здійсни свою мрію</p>
+        ${inner}
+        ${back ? `<button class="link-btn" id="back">← Головне меню</button>` : ""}
+      </div>
+      <div class="mascot"><img src="/static/mascot.svg" alt="Морська свинка — символ Big Money"></div>
     </div>
   </div>`;
   const b = document.getElementById("back");

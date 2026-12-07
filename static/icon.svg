@@ -1,7 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d89b1d"/></linearGradient></defs>
-  <rect width="512" height="512" rx="112" fill="#0f1a14"/>
-  <circle cx="256" cy="256" r="176" fill="url(#g)"/>
-  <circle cx="256" cy="256" r="146" fill="none" stroke="#a8862f" stroke-width="10"/>
-  <text x="256" y="318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="168" font-weight="900" fill="#2a1d00">BM</text>
+  <rect width="512" height="512" rx="112" fill="#17261d"/>
+  <circle cx="256" cy="256" r="210" fill="#1f3327"/>
+  <svg x="36" y="56" width="440" height="392" viewBox="40 100 320 285">
+  <defs>
+    <radialGradient id="fur" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f0b877"/>
+      <stop offset="1" stop-color="#c9823f"/>
+    </radialGradient>
+    <radialGradient id="cream" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f3e2c7"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#d89b1d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- тінь -->
+  <ellipse cx="200" cy="362" rx="130" ry="16" fill="#000" opacity=".28"/>
+
+  <!-- лапки ззаду -->
+  <ellipse cx="135" cy="348" rx="26" ry="14" fill="#f2c9a0"/>
+  <ellipse cx="265" cy="348" rx="26" ry="14" fill="#f2c9a0"/>
+
+  <!-- тіло -->
+  <ellipse cx="200" cy="245" rx="148" ry="112" fill="url(#fur)"/>
+  <!-- темні плями шерсті -->
+  <path d="M70 215 C 80 150, 140 125, 175 135 C 150 165, 120 190, 95 250 C 80 245, 70 232, 70 215 Z" fill="#8a5a2b"/>
+  <path d="M330 215 C 322 160, 280 132, 245 133 C 270 150, 300 190, 312 255 C 325 245, 332 230, 330 215 Z" fill="#8a5a2b" opacity=".85"/>
+  <!-- білий животик і смужка на мордочці -->
+  <ellipse cx="200" cy="285" rx="92" ry="68" fill="url(#cream)"/>
+  <path d="M200 140 C 230 140, 242 185, 240 230 C 238 262, 222 280, 200 280 C 178 280, 162 262, 160 230 C 158 185, 170 140, 200 140 Z" fill="url(#cream)"/>
+
+  <!-- чубчик-розетка -->
+  <path d="M182 140 C 186 118, 196 112, 200 126 C 204 108, 218 112, 218 140" fill="#f0b877" stroke="#c9823f" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- вушка -->
+  <g transform="rotate(-28 112 150)">
+    <ellipse cx="112" cy="150" rx="34" ry="22" fill="#b06d34"/>
+    <ellipse cx="114" cy="152" rx="22" ry="13" fill="#f3a7a0"/>
+  </g>
+  <g transform="rotate(28 288 150)">
+    <ellipse cx="288" cy="150" rx="34" ry="22" fill="#b06d34"/>
+    <ellipse cx="286" cy="152" rx="22" ry="13" fill="#f3a7a0"/>
+  </g>
+
+  <!-- очі -->
+  <circle cx="148" cy="205" r="17" fill="#1d1410"/>
+  <circle cx="252" cy="205" r="17" fill="#1d1410"/>
+  <circle cx="154" cy="198" r="6" fill="#fff"/>
+  <circle cx="258" cy="198" r="6" fill="#fff"/>
+  <circle cx="143" cy="211" r="2.5" fill="#fff" opacity=".8"/>
+  <circle cx="247" cy="211" r="2.5" fill="#fff" opacity=".8"/>
+
+  <!-- рум'янець -->
+  <ellipse cx="128" cy="240" rx="20" ry="11" fill="#ff8f8f" opacity=".45"/>
+  <ellipse cx="272" cy="240" rx="20" ry="11" fill="#ff8f8f" opacity=".45"/>
+
+  <!-- носик і ротик -->
+  <path d="M188 232 Q 200 226 212 232 Q 206 244 200 245 Q 194 244 188 232 Z" fill="#e0767a"/>
+  <path d="M200 245 V 252 M200 252 Q 192 262 182 256 M200 252 Q 208 262 218 256" fill="none" stroke="#5a3a28" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- вусики -->
+  <g stroke="#5a3a28" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M172 246 L 120 238 M172 252 L 122 258"/>
+    <path d="M228 246 L 280 238 M228 252 L 278 258"/>
+  </g>
+
+  <!-- монета в лапках -->
+  <circle cx="200" cy="312" r="40" fill="url(#coin)" stroke="#a8862f" stroke-width="5"/>
+  <circle cx="200" cy="312" r="29" fill="none" stroke="#a8862f" stroke-width="3" opacity=".7"/>
+  <text x="200" y="327" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="900" fill="#7a5a10">₴</text>
+  <ellipse cx="166" cy="300" rx="16" ry="12" fill="#f2c9a0" stroke="#d9a878" stroke-width="2"/>
+  <ellipse cx="234" cy="300" rx="16" ry="12" fill="#f2c9a0" stroke="#d9a878" stroke-width="2"/>
+  <!-- відблиск на монеті -->
+  <path d="M182 290 Q 192 282 204 283" fill="none" stroke="#fff6cf" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</svg>
 </svg>

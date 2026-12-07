@@ -10,6 +10,6 @@
   "background_color": "#0f1a14",
   "theme_color": "#0f1a14",
   "icons": [
-    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/static/icon.svg?v=0.3", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
