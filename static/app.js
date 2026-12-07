@@ -4,7 +4,6 @@
 const app = document.getElementById("app");
 const SESSION_KEY = "bm_session";
 const DICE = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-const STEP_MS = 220;
 
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
 let ws = null;
@@ -32,33 +31,131 @@ function send(action, params = {}) {
   else toast("Немає з'єднання з сервером");
 }
 
+// ---------- налаштування ----------
+const SETTINGS_KEY = "bm_settings";
+const SPEEDS = {
+  normal: { label: "Звичайна", spin: 700, step: 220 },
+  fast: { label: "Швидка", spin: 350, step: 110 },
+  off: { label: "Без анімації", spin: 0, step: 0 },
+};
+const settings = Object.assign({ name: localStorage.getItem("bm_name") || "", speed: "normal" },
+  JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+const speed = () => SPEEDS[settings.speed] || SPEEDS.normal;
+
 // ---------- головний екран ----------
-function renderHome() {
-  const params = new URLSearchParams(location.search);
-  const room = params.get("room") || "";
+function homeShell(inner, back = true) {
   app.innerHTML = `
   <div class="center-screen">
     <div class="card home">
       <h1 class="logo">BIG MONEY</h1>
       <p class="tagline">Збудуй пасивний дохід і здійсни свою мрію</p>
-      <input id="name" placeholder="Ваше ім'я" maxlength="20" value="${esc(localStorage.getItem("bm_name") || "")}">
-      <button class="primary" id="create">Створити кімнату</button>
-      <div class="divider">або приєднатися за кодом</div>
-      <div class="row"><input id="code" placeholder="Код кімнати" maxlength="5" value="${esc(room)}" style="text-transform:uppercase"><button class="green" id="join">Увійти</button></div>
+      ${inner}
+      ${back ? `<button class="link-btn" id="back">← Головне меню</button>` : ""}
     </div>
   </div>`;
-  const name = () => {
-    const n = document.getElementById("name").value.trim();
-    if (!n) { toast("Введіть ім'я"); return null; }
-    localStorage.setItem("bm_name", n);
-    return n;
-  };
-  document.getElementById("create").onclick = () => { const n = name(); if (n) enter("/api/rooms", n); };
-  document.getElementById("join").onclick = () => {
-    const n = name(); const c = document.getElementById("code").value.trim().toUpperCase();
+  const b = document.getElementById("back");
+  if (b) b.onclick = () => { history.replaceState(null, "", "/"); renderHome(); };
+}
+
+function renderHome(view) {
+  const room = new URLSearchParams(location.search).get("room");
+  view = view || (room ? "join" : "menu");
+  ({ menu: homeMenu, create: homeCreate, join: homeJoin, settings: homeSettings, about: homeAbout })[view]();
+}
+
+function homeMenu() {
+  homeShell(`
+    <nav class="menu">
+      <button class="menu-item primary" data-view="create"><span>🏠</span>Створити кімнату</button>
+      <button class="menu-item" data-view="join"><span>🚪</span>Долучитися до кімнати</button>
+      <button class="menu-item" data-view="settings"><span>⚙️</span>Налаштування</button>
+      <button class="menu-item" data-view="about"><span>📖</span>Про проєкт</button>
+    </nav>`, false);
+  app.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => renderHome(b.dataset.view)));
+}
+
+const nameField = () => `<label class="field"><span>Ваше ім'я</span>
+  <input id="name" placeholder="Як вас бачитимуть інші гравці" maxlength="20" value="${esc(settings.name)}"></label>`;
+
+function readName() {
+  const n = document.getElementById("name").value.trim();
+  if (!n) { toast("Введіть ім'я"); return null; }
+  settings.name = n; saveSettings();
+  return n;
+}
+
+function homeCreate() {
+  homeShell(`<h2 class="sub">Створити кімнату</h2>${nameField()}
+    <p class="muted hint">Після створення ви отримаєте код кімнати, яким можна поділитися з друзями.</p>
+    <button class="primary" id="go">Створити</button>`);
+  const go = () => { const n = readName(); if (n) enter("/api/rooms", n); };
+  document.getElementById("go").onclick = go;
+  document.getElementById("name").onkeydown = (e) => e.key === "Enter" && go();
+  document.getElementById("name").focus();
+}
+
+function homeJoin() {
+  const room = new URLSearchParams(location.search).get("room") || "";
+  homeShell(`<h2 class="sub">Долучитися до кімнати</h2>${nameField()}
+    <label class="field"><span>Код кімнати</span>
+      <input id="code" placeholder="Наприклад, QKN56" maxlength="5" value="${esc(room)}" class="code-input"></label>
+    <button class="green" id="go">Увійти</button>`);
+  const go = () => {
+    const c = document.getElementById("code").value.trim().toUpperCase();
     if (!c) return toast("Введіть код кімнати");
-    if (n) enter(`/api/rooms/${c}/join`, n);
+    const n = readName(); if (n) enter(`/api/rooms/${c}/join`, n);
   };
+  document.getElementById("go").onclick = go;
+  app.querySelectorAll("input").forEach((i) => (i.onkeydown = (e) => e.key === "Enter" && go()));
+  document.getElementById(settings.name ? "code" : "name").focus();
+}
+
+function homeSettings() {
+  homeShell(`<h2 class="sub">Налаштування</h2>${nameField()}
+    <div class="field"><span>Швидкість анімації</span>
+      <div class="seg">${Object.entries(SPEEDS).map(([k, v]) =>
+        `<button class="${settings.speed === k ? "sel" : ""}" data-speed="${k}">${v.label}</button>`).join("")}</div></div>
+    <button class="primary" id="save">Зберегти</button>`);
+  let chosen = settings.speed;
+  app.querySelectorAll("[data-speed]").forEach((b) => (b.onclick = () => {
+    chosen = b.dataset.speed;
+    app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("sel", x === b));
+  }));
+  document.getElementById("save").onclick = () => {
+    settings.name = document.getElementById("name").value.trim();
+    settings.speed = chosen;
+    saveSettings();
+    toast("Налаштування збережено", true);
+    renderHome("menu");
+  };
+}
+
+async function homeAbout() {
+  homeShell(`<h2 class="sub">Про проєкт</h2><div class="about" id="about"><p class="muted">Завантаження…</p></div>`);
+  app.querySelector(".home").classList.add("wide");
+  let info = null;
+  try { info = await (await fetch("/api/info")).json(); } catch { /* сервер недоступний — покажемо без чисел */ }
+  const el = document.getElementById("about");
+  if (!el) return;
+  const pct = (x) => Math.round(x * 100) + "%";
+  el.innerHTML = `
+    <p><b>Big Money</b> — онлайн економічна настільна гра для 1–${info ? info.max_players : 6} гравців.
+    Кожен отримує випадкову професію з зарплатою та витратами і вирішує, як розпорядитися грошима.</p>
+    <h3>Мета</h3>
+    <p>Наростити пасивний дохід${info ? ` до ${money(info.exit_passive)}` : ""}, вирватися на друге коло й першим здійснити свою мрію.</p>
+    <h3>Як грати</h3>
+    <ul>
+      <li>🎲 Кидайте кубик і рухайтеся колом. За кожне проходження старту — зарплата й пасивний дохід мінус витрати.</li>
+      <li>📈 <b>Інвестиції</b> — оберіть одну з двох угод: бізнес, нерухомість, авто, акції або випадковий заробіток.</li>
+      <li>📰 <b>Ринок</b> — змінює ціни акцій і приводить покупців на ваші активи.</li>
+      <li>🏛️ <b>Податкова</b>${info ? ` — ${pct(info.tax_rate)} доходу за коло` : ""}. 💸 <b>Витрати</b> — несподівані покупки.</li>
+      <li>🚔 <b>Тюрма</b> — пропуск ${info ? info.jail_turns : 2} ходів або застава.
+        🏦 <b>Кредит</b> — позика${info ? `, щоколу списується ${pct(info.loan_rate)} суми` : ""}.</li>
+      <li>⭐ На другому колі великі угоди та клітинки мрій. Станьте на свою мрію з достатньою сумою — і ви перемогли!</li>
+    </ul>
+    <p class="muted">Версія ${info ? esc(info.version) : "—"} · автор Mozok_e ·
+      <a href="https://github.com/Mozok-E/Big_money" target="_blank" rel="noopener">GitHub</a></p>`;
 }
 
 async function enter(url, name) {
@@ -405,14 +502,14 @@ async function animateRoll(roll) {
   anim = { pid: roll.player, track: roll.track, pos: roll.from, rolling: true };
   renderGame();
   const spin = setInterval(() => { keys.center = null; renderGame(); }, 90);
-  await new Promise((r) => setTimeout(r, 700));
+  await new Promise((r) => setTimeout(r, speed().spin));
   clearInterval(spin);
   anim.rolling = false;
   const steps = roll.to === undefined ? roll.value : (roll.to - roll.from + len) % len || roll.value;
   for (let i = 1; i <= steps; i++) {
     anim.pos = (roll.from + i) % len;
     renderGame();
-    await new Promise((r) => setTimeout(r, STEP_MS));
+    await new Promise((r) => setTimeout(r, speed().step));
   }
   anim = null;
   keys.center = null;

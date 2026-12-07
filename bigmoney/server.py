@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from . import __version__, config
 from .data import load_data
 from .engine import Game, GameError
 
@@ -61,6 +62,16 @@ def _cleanup() -> None:
 
 class NameIn(BaseModel):
     name: str
+
+
+@app.get("/api/info")
+async def info():
+    """Довідка для сторінки «Про проєкт»."""
+    return {
+        "version": __version__, "max_players": config.MAX_PLAYERS,
+        "exit_passive": config.EXIT_PASSIVE, "tax_rate": config.TAX_RATE,
+        "loan_rate": config.LOAN_RATE, "jail_turns": config.JAIL_TURNS,
+    }
 
 
 @app.post("/api/rooms")

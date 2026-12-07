@@ -39,6 +39,26 @@ input:focus { outline: 2px solid var(--gold-dim); }
 .home { width: min(420px, 100%); display: flex; flex-direction: column; gap: 12px; }
 .row { display: flex; gap: 10px; align-items: center; }
 .row > input { flex: 1; min-width: 0; }
+.menu { display: flex; flex-direction: column; gap: 10px; }
+.menu-item { display: flex; align-items: center; gap: 14px; font-size: 17px; padding: 14px 18px; text-align: left; border: 1px solid var(--line); }
+.menu-item span { font-size: 22px; width: 28px; text-align: center; }
+.menu-item.primary { border-color: transparent; }
+.sub { margin: 0 0 4px; font-size: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.field input { color: var(--text); }
+.code-input { text-transform: uppercase; letter-spacing: 3px; font-weight: 700; }
+.hint { margin: 0; font-size: 13px; }
+.seg { display: flex; gap: 6px; }
+.seg button { flex: 1; padding: 8px 6px; font-size: 14px; border: 1px solid var(--line); }
+.seg button.sel { border-color: var(--gold); background: #2c3a1f; color: var(--gold); }
+.link-btn { background: none; color: var(--muted); padding: 6px; align-self: center; font-size: 14px; }
+.link-btn:hover { color: var(--text); }
+.about { font-size: 14px; line-height: 1.5; max-height: 55vh; overflow: auto; padding-right: 4px; }
+.about h3 { margin: 14px 0 4px; font-size: 15px; color: var(--gold); }
+.about ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.about p { margin: 6px 0; }
+.about a { color: var(--gold); }
+.home.wide { width: min(560px, 100%); }
 .divider { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0; }
 .lobby { width: min(980px, 100%); }
 .lobby h2 { margin: 0 0 6px; }
